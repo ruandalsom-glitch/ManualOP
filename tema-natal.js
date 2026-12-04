@@ -1,5 +1,5 @@
 /* ============================================================================
-   TEMA NATALINO PREMIUM — EFEITOS LEVES (NEVE + LUZINHAS NATALINAS)
+   TEMA NATALINO PREMIUM — EFEITOS LEVES (NEVE + LUZINHAS + PAPAI NOEL NO TRENÓ)
    ============================================================================ */
 (function () {
     'use strict';
@@ -140,11 +140,11 @@
             }
         });
 
-        // 4. Botão discreto para pausar/ativar neve (sempre visível em todos os navegadores)
+        // 4. Botão discreto para pausar/ativar efeitos natalinos
         var toggleBtn = document.createElement('button');
         toggleBtn.id = 'natal-snow-toggle';
         toggleBtn.type = 'button';
-        toggleBtn.title = 'Alternar efeito de neve natalina';
+        toggleBtn.title = 'Alternar efeitos natalinos (neve e trenó)';
         toggleBtn.textContent = snowPaused ? '❄️ Neve: Off' : '❄️ Natal';
 
         toggleBtn.addEventListener('click', function () {
@@ -156,6 +156,8 @@
             if (snowPaused) {
                 canvas.classList.add('snow-paused');
                 stopSnow();
+                var activeSleigh = document.querySelector('.natal-sleigh');
+                if (activeSleigh) activeSleigh.remove();
             } else {
                 canvas.classList.remove('snow-paused');
                 startSnow();
@@ -163,6 +165,88 @@
         });
 
         document.body.appendChild(toggleBtn);
+
+        // 5. Papai Noel no trenó passando de vez em quando
+        var sleighTimer = null;
+        var sleighSvg =
+            '<svg viewBox="0 0 260 95" xmlns="http://www.w3.org/2000/svg" fill="none">' +
+                '<g class="sleigh-sparkle">' +
+                    '<circle cx="10" cy="48" r="2.2" fill="#FFD028"/>' +
+                    '<circle cx="22" cy="58" r="1.6" fill="#FFF4C2"/>' +
+                    '<circle cx="18" cy="36" r="1.8" fill="#FF2A44"/>' +
+                    '<path d="M30 44 L32 39 L34 44 L39 46 L34 48 L32 53 L30 48 L25 46 Z" fill="#FFD028"/>' +
+                '</g>' +
+                '<ellipse cx="64" cy="45" rx="13" ry="12" fill="#18C46C" stroke="#FFD028" stroke-width="1.5"/>' +
+                '<rect x="58" y="34" width="12" height="5" rx="2" fill="#FFD028"/>' +
+                '<circle cx="84" cy="44" r="10" fill="#FF2A44"/>' +
+                '<circle cx="84" cy="30" r="6.5" fill="#FFE0C2"/>' +
+                '<path d="M78 32 Q84 42 90 32 Z" fill="#FFFFFF"/>' +
+                '<path d="M77 27 Q84 15 92 25 L96 29 L91 27 Z" fill="#FF2A44"/>' +
+                '<circle cx="96" cy="29" r="2.5" fill="#FFFFFF"/>' +
+                '<rect x="77" y="25" width="14" height="3.2" rx="1.6" fill="#FFFFFF"/>' +
+                '<path d="M89 40 L99 30" stroke="#FF2A44" stroke-width="4" stroke-linecap="round"/>' +
+                '<circle cx="100" cy="29" r="2.6" fill="#FFFFFF"/>' +
+                '<path d="M46 52 Q50 67 66 67 L102 67 Q114 67 116 54 L106 54 Q102 60 94 60 L60 60 Q54 60 52 52 Z" fill="#D91E36" stroke="#FFD028" stroke-width="2"/>' +
+                '<path d="M44 74 Q54 78 110 74 Q122 73 126 64" stroke="#FFD028" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+                '<line x1="62" y1="67" x2="60" y2="75" stroke="#FFD028" stroke-width="2.5"/>' +
+                '<line x1="98" y1="67" x2="100" y2="74" stroke="#FFD028" stroke-width="2.5"/>' +
+                '<path d="M112 52 Q145 48 172 44" stroke="#FFD028" stroke-width="1.3" stroke-dasharray="3 2"/>' +
+                '<path d="M112 55 Q165 53 224 44" stroke="#FFD028" stroke-width="1.3" stroke-dasharray="3 2"/>' +
+                '<g transform="translate(152, 34)">' +
+                    '<ellipse cx="18" cy="24" rx="13" ry="6.5" fill="#A86B3E"/>' +
+                    '<circle cx="29" cy="14" r="5.5" fill="#A86B3E"/>' +
+                    '<path d="M27 9 L25 2 M27 6 L31 3 M30 9 L33 3" stroke="#5C381E" stroke-width="1.6" stroke-linecap="round"/>' +
+                    '<line x1="10" y1="28" x2="6" y2="40" stroke="#7A4B2A" stroke-width="2.4" stroke-linecap="round"/>' +
+                    '<line x1="15" y1="29" x2="14" y2="41" stroke="#7A4B2A" stroke-width="2.4" stroke-linecap="round"/>' +
+                    '<line x1="23" y1="29" x2="26" y2="40" stroke="#7A4B2A" stroke-width="2.4" stroke-linecap="round"/>' +
+                    '<line x1="27" y1="28" x2="33" y2="38" stroke="#7A4B2A" stroke-width="2.4" stroke-linecap="round"/>' +
+                    '<rect x="23" y="18" width="7" height="2.6" rx="1" fill="#FF2A44"/>' +
+                    '<circle cx="34.5" cy="14" r="1.4" fill="#2B1810"/>' +
+                '</g>' +
+                '<g transform="translate(204, 30)">' +
+                    '<ellipse cx="18" cy="24" rx="13" ry="6.5" fill="#BD7B4A"/>' +
+                    '<circle cx="29" cy="14" r="5.5" fill="#BD7B4A"/>' +
+                    '<path d="M27 9 L25 2 M27 6 L31 3 M30 9 L33 3" stroke="#5C381E" stroke-width="1.6" stroke-linecap="round"/>' +
+                    '<line x1="10" y1="28" x2="5" y2="40" stroke="#8C5630" stroke-width="2.4" stroke-linecap="round"/>' +
+                    '<line x1="15" y1="29" x2="14" y2="41" stroke="#8C5630" stroke-width="2.4" stroke-linecap="round"/>' +
+                    '<line x1="23" y1="29" x2="27" y2="40" stroke="#8C5630" stroke-width="2.4" stroke-linecap="round"/>' +
+                    '<line x1="27" y1="28" x2="34" y2="37" stroke="#8C5630" stroke-width="2.4" stroke-linecap="round"/>' +
+                    '<rect x="23" y="18" width="7" height="2.6" rx="1" fill="#18C46C"/>' +
+                    '<circle class="rudolph-nose" cx="35.5" cy="14" r="2.8" fill="#FF2A44"/>' +
+                '</g>' +
+            '</svg>';
+
+        function scheduleSleigh(delayMs) {
+            if (sleighTimer) clearTimeout(sleighTimer);
+            sleighTimer = setTimeout(launchSantaSleigh, delayMs);
+        }
+
+        function launchSantaSleigh() {
+            if (snowPaused || document.hidden) {
+                scheduleSleigh(18000);
+                return;
+            }
+            var existing = document.querySelector('.natal-sleigh');
+            if (existing) existing.remove();
+
+            var el = document.createElement('div');
+            var goRight = Math.random() >= 0.4;
+            el.className = 'natal-sleigh ' + (goRight ? 'fly-ltr' : 'fly-rtl');
+            el.setAttribute('aria-hidden', 'true');
+            el.style.top = (14 + Math.floor(Math.random() * 28)) + 'vh';
+            el.innerHTML = sleighSvg;
+            document.body.appendChild(el);
+
+            el.addEventListener('animationend', function () {
+                if (el.parentNode) el.parentNode.removeChild(el);
+            });
+
+            // Próxima aparição entre 24s e 40s
+            scheduleSleigh(24000 + Math.floor(Math.random() * 16000));
+        }
+
+        // Primeira aparição logo aos 4 segundos
+        scheduleSleigh(4000);
 
         startSnow();
     }
