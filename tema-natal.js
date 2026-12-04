@@ -7,6 +7,45 @@
     function initTemaNatal() {
         if (document.getElementById('natal-snow-canvas')) return;
 
+        // 0. Atualiza o favicon da aba do navegador para o ícone natalino
+        var existingIcons = document.querySelectorAll('link[rel*="icon"]');
+        existingIcons.forEach(function (link) {
+            link.href = 'favicon-natal.svg?v=4';
+            if (link.rel.toLowerCase() !== 'apple-touch-icon') {
+                link.type = 'image/svg+xml';
+            }
+        });
+        if (existingIcons.length === 0) {
+            var fav = document.createElement('link');
+            fav.rel = 'icon';
+            fav.type = 'image/svg+xml';
+            fav.href = 'favicon-natal.svg?v=4';
+            document.head.appendChild(fav);
+        }
+
+        // 0b. Coloca gorrinho de Papai Noel no ícone/logo do cabeçalho
+        var hatSvg =
+            '<svg class="natal-santa-hat" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+                '<path d="M8 34 Q18 8 36 14 Q42 16 42 23 L38 24 Q33 19 25 22 Q19 24 16 34 Z" fill="#FF2A44" stroke="#C8102E" stroke-width="1.5"/>' +
+                '<circle cx="42" cy="24" r="4.8" fill="#FFFFFF"/>' +
+                '<rect x="5" y="31" width="28" height="7" rx="3.5" fill="#FFFFFF"/>' +
+            '</svg>';
+        document.querySelectorAll('header .logo-img').forEach(function (img) {
+            if (img.parentElement && !img.parentElement.classList.contains('natal-logo-wrap')) {
+                var wrap = document.createElement('span');
+                wrap.className = 'natal-logo-wrap';
+                img.parentNode.insertBefore(wrap, img);
+                wrap.appendChild(img);
+                wrap.insertAdjacentHTML('beforeend', hatSvg);
+            }
+        });
+
+        // Em metricas.html, troca o troféu do título do header por árvore de Natal
+        var metTitle = document.querySelector('header .logo .title');
+        if (metTitle && metTitle.textContent.indexOf('🏆') !== -1) {
+            metTitle.innerHTML = metTitle.innerHTML.replace('🏆', '🎄');
+        }
+
         // 1. Injeta o fio de luzinhas natalinas abaixo do header
         var headerEl = document.querySelector('header');
         if (headerEl) {

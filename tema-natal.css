@@ -234,6 +234,26 @@ header::after {
     animation-delay: 1.65s;
 }
 
+/* Gorrinho de Papai Noel no logo do topo */
+.natal-logo-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.natal-santa-hat {
+    position: absolute;
+    top: -11px;
+    left: -9px;
+    width: 26px;
+    height: 26px;
+    pointer-events: none;
+    z-index: 3;
+    transform: rotate(-18deg);
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.55));
+}
+
 @keyframes natalTwinkle {
     0%, 100% { opacity: 1; transform: scale(1.06); }
     50% { opacity: 0.45; transform: scale(0.88); }
