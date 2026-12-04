@@ -101,9 +101,9 @@
                 ctx.beginPath();
                 ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
                 if (f.gold) {
-                    ctx.fillStyle = 'rgba(245, 197, 66, ' + f.opacity.toFixed(2) + ')';
+                    ctx.fillStyle = 'rgba(255, 208, 40, ' + Math.min(1, f.opacity + 0.2).toFixed(2) + ')';
                 } else {
-                    ctx.fillStyle = 'rgba(255, 250, 240, ' + f.opacity.toFixed(2) + ')';
+                    ctx.fillStyle = 'rgba(255, 252, 245, ' + Math.min(1, f.opacity + 0.1).toFixed(2) + ')';
                 }
                 ctx.fill();
             }
