@@ -35,9 +35,13 @@
             window.addEventListener('scroll', syncLightsTop, { passive: true });
         }
 
-        // 2. Respeita preferência de movimento reduzido
-        var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var snowPaused = reducedMotion || localStorage.getItem('natal_snow_paused') === '1';
+        // 2. Estado salvo pelo usuário (não trava automaticamente pelo Windows)
+        var snowPaused = false;
+        try {
+            snowPaused = localStorage.getItem('natal_snow_paused') === '1';
+        } catch (e) {
+            snowPaused = false;
+        }
 
         // 3. Canvas de neve suave
         var canvas = document.createElement('canvas');
@@ -136,29 +140,29 @@
             }
         });
 
-        // 4. Botão discreto para pausar/ativar neve
-        if (!reducedMotion) {
-            var toggleBtn = document.createElement('button');
-            toggleBtn.id = 'natal-snow-toggle';
-            toggleBtn.type = 'button';
-            toggleBtn.title = 'Alternar efeito de neve natalina';
-            toggleBtn.textContent = snowPaused ? '❄️ Neve: Off' : '❄️ Natal';
+        // 4. Botão discreto para pausar/ativar neve (sempre visível em todos os navegadores)
+        var toggleBtn = document.createElement('button');
+        toggleBtn.id = 'natal-snow-toggle';
+        toggleBtn.type = 'button';
+        toggleBtn.title = 'Alternar efeito de neve natalina';
+        toggleBtn.textContent = snowPaused ? '❄️ Neve: Off' : '❄️ Natal';
 
-            toggleBtn.addEventListener('click', function () {
-                snowPaused = !snowPaused;
+        toggleBtn.addEventListener('click', function () {
+            snowPaused = !snowPaused;
+            try {
                 localStorage.setItem('natal_snow_paused', snowPaused ? '1' : '0');
-                toggleBtn.textContent = snowPaused ? '❄️ Neve: Off' : '❄️ Natal';
-                if (snowPaused) {
-                    canvas.classList.add('snow-paused');
-                    stopSnow();
-                } else {
-                    canvas.classList.remove('snow-paused');
-                    startSnow();
-                }
-            });
+            } catch (e) {}
+            toggleBtn.textContent = snowPaused ? '❄️ Neve: Off' : '❄️ Natal';
+            if (snowPaused) {
+                canvas.classList.add('snow-paused');
+                stopSnow();
+            } else {
+                canvas.classList.remove('snow-paused');
+                startSnow();
+            }
+        });
 
-            document.body.appendChild(toggleBtn);
-        }
+        document.body.appendChild(toggleBtn);
 
         startSnow();
     }

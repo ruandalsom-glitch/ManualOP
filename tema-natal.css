@@ -544,12 +544,3 @@ header::after {
         font-size: 11px;
     }
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .natal-bulb {
-        animation: none !important;
-    }
-    #natal-snow-canvas {
-        display: none !important;
-    }
-}
