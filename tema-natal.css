@@ -435,13 +435,24 @@ header::after {
 }
 
 /* Tabelas */
-.promo-table-container {
+.promo-table-container, .elite-compare-wrap {
     border-color: rgba(255, 208, 40, 0.4) !important;
-    background: rgba(14, 42, 28, 0.78) !important;
+    background: linear-gradient(155deg, rgba(16, 46, 31, 0.82) 0%, rgba(36, 14, 22, 0.78) 100%) !important;
 }
-.promo-table .table-title, .promo-table thead, .table-card thead {
-    background: linear-gradient(90deg, rgba(255, 42, 68, 0.3), rgba(24, 196, 108, 0.22)) !important;
+.promo-table .table-title, .promo-table thead, .table-card thead, .elite-compare-table thead th {
+    background: linear-gradient(90deg, rgba(255, 42, 68, 0.28), rgba(24, 196, 108, 0.2)) !important;
     border-bottom-color: rgba(255, 208, 40, 0.55) !important;
+}
+.elite-faq-chip.active {
+    background: linear-gradient(135deg, #FF2A44 0%, #C8102E 100%) !important;
+    color: #ffffff !important;
+    border-color: var(--natal-ouro) !important;
+    box-shadow: 0 0 18px rgba(255, 42, 68, 0.55) !important;
+}
+.elite-step-num {
+    background: linear-gradient(135deg, #FFD028, #FF2A44) !important;
+    color: #ffffff !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
 }
 .promo-table tbody tr:hover td, .modern-table tr:hover td, .table-card tbody tr:hover {
     background: rgba(255, 208, 40, 0.14) !important;
