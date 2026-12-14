@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://i.imgur.com" crossorigin>
     <link rel="dns-prefetch" href="https://i.imgur.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap&font-display=swap" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         img { content-visibility: auto; }
@@ -1143,10 +1143,8 @@
         .btn-termos-entendido { padding: 10px 28px; border-radius: var(--radius-full); background: linear-gradient(135deg, var(--menta-viva), #00c49a); color: #04081c; border: none; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: all 0.2s ease; box-shadow: 0 4px 16px rgba(44, 234, 188, 0.3); text-transform: uppercase; letter-spacing: 0.5px; }
         .btn-termos-entendido:hover { background: linear-gradient(135deg, #42ffd4, var(--menta-viva)); box-shadow: 0 0 24px rgba(44, 234, 188, 0.6); transform: translateY(-1px); }
     </style>
-    <!-- Tema Natalino -->
-    <link rel="icon" type="image/svg+xml" href="favicon-natal.svg?v=4">
-    <link rel="stylesheet" href="tema-natal.css?v=5">
-    <script src="tema-natal.js?v=4" defer></script>
+    <!-- Unslop Design System -->
+    <link rel="stylesheet" href="unslop.css?v=1">
 </head>
 <body>
     <div class="hero-light-rays-container" aria-hidden="true">
@@ -2184,7 +2182,7 @@
                     
                     var isHoje = (dateTxt === hojeStr);
                     var extraColClass = isHoje ? ' is-today' : '';
-                    var badgeHoje = isHoje ? '<div class="news-today-badge">🔥 PUBLICADO HOJE</div>' : '';
+                    var badgeHoje = isHoje ? '<div class="news-today-badge">Publicado hoje</div>' : '';
 
                     var newsId = item._news_calculated_id || item.id || item.UUID || item.uuid || (catTxt + '_' + titTxt).trim().replace(/\s+/g, '_');
                     var globalLikes = (window.newsLikesMapGlobal && window.newsLikesMapGlobal[newsId] !== undefined) ? window.newsLikesMapGlobal[newsId] : undefined;
@@ -2253,29 +2251,29 @@
                 },[]);
                 finalHTML += '<section id="elite">';
                 sections.forEach(function(sec, secIdx){
-                    finalHTML += '<div class="section-header" style="'+(secIdx>0?'margin-top:56px;':'')+'"><span class="elite-pill-tag" style="margin-bottom:14px;">🏆 RECOMPENSAS ENTREGÔ</span><h2 class="section-title">'+sec.header.Titulo+' <span class="text-neon">Elite</span></h2><p class="section-desc">'+sec.header.Texto+'</p></div>';
+                    finalHTML += '<div class="section-header" style="'+(secIdx>0?'margin-top:48px;':'')+'"><span class="elite-pill-tag" style="margin-bottom:12px;">Recompensas EntreGô</span><h2 class="section-title">'+sec.header.Titulo+' <span class="text-neon">Elite</span></h2><p class="section-desc">'+sec.header.Texto+'</p></div>';
                     if (secIdx === 0) {
                         finalHTML += '<div class="elite-cities-bar">' +
-                            '<span class="elite-city-chip">📍 São Paulo</span>' +
-                            '<span class="elite-city-chip">📍 Barueri – SP</span>' +
-                            '<span class="elite-city-chip">📍 Guarulhos – SP</span>' +
-                            '<span class="elite-city-chip">📍 Campinas – SP</span>' +
-                            '<span class="elite-city-chip">🪪 Requisitos: MEI + EntreGô + Ativo no App iFood</span>' +
+                            '<span class="elite-city-chip">São Paulo</span>' +
+                            '<span class="elite-city-chip">Barueri – SP</span>' +
+                            '<span class="elite-city-chip">Guarulhos – SP</span>' +
+                            '<span class="elite-city-chip">Campinas – SP</span>' +
+                            '<span class="elite-city-chip">Requisitos: MEI, cadastro EntreGô e ativo no app iFood</span>' +
                         '</div>';
                     }
                     finalHTML += '<div class="grid-container">';
                     sec.cards.forEach(function(c){
                         if(c.Tipo==='Card_Elite'){
                             var isScore=(c.Titulo||'').toLowerCase().includes('score');
-                            finalHTML += '<div class="glass-panel card-standard"><div class="elite-card-header"><div class="icon-glow">'+(isScore?'🎯':'📦')+'</div><div><h3>'+c.Titulo+'</h3><p class="text-muted">'+c.Texto+'</p></div></div><div class="progress-container"><div class="progress-info"><span>Meta Mensal Oficial</span><span class="text-neon">'+(isScore?'03 Semanas no Score 3':'400 Pedidos Concluídos')+'</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div></div>';
+                            finalHTML += '<div class="glass-panel card-standard"><div class="elite-card-header"><div class="icon-glow"><i class="fas '+(isScore?'fa-bullseye':'fa-box')+'"></i></div><div><h3>'+c.Titulo+'</h3><p class="text-muted">'+c.Texto+'</p></div></div><div class="progress-container"><div class="progress-info"><span>Meta mensal oficial</span><span class="text-neon">'+(isScore?'3 semanas no Score 3':'400 pedidos concluídos')+'</span></div><div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div></div>';
                         } else if(c.Tipo==='Acelerador'){
-                            finalHTML += '<div class="glass-panel card-standard acelerador-card" style="grid-column:1/-1;"><div class="acelerador-badge">ACELERADOR 2X · FROTA ESTRATÉGICA</div><div style="display:flex;gap:16px;align-items:center;"><div class="icon-glow">⚡</div><div><h3>'+c.Titulo+'</h3><p class="text-muted">'+c.Texto+'</p></div></div><div class="equation-box"><b>📦 300 pedidos (subpraça comum)</b> <span class="text-neon">+</span> <b>⚡ 50 pedidos Frota Estratégica (×2 = 100)</b> <span class="text-neon">➔</span> <span class="eq-result">= 400 Pedidos Totais</span></div></div>';
+                            finalHTML += '<div class="glass-panel card-standard acelerador-card" style="grid-column:1/-1;"><div class="acelerador-badge">Acelerador 2x · Frota Estratégica</div><div style="display:flex;gap:16px;align-items:center;"><div class="icon-glow"><i class="fas fa-bolt"></i></div><div><h3>'+c.Titulo+'</h3><p class="text-muted">'+c.Texto+'</p></div></div><div class="equation-box"><span>300 pedidos (subpraça comum)</span> <span class="text-neon">+</span> <span>50 pedidos Frota Estratégica (×2 = 100)</span> <span class="text-neon">→</span> <span class="eq-result">400 pedidos totais</span></div></div>';
                         } else if(c.Tipo==='Card_Destaque'){
                             var txtF = (c.Texto||'').replace(/\n|\r\n/g,'<br>');
-                            var imgDE = c.Imagem_URL?'<img src="'+c.Imagem_URL+'" onclick="abrirZoom(this)" loading="lazy" decoding="async" style="width:150px;height:auto;max-height:150px;object-fit:contain;border-radius:14px;flex-shrink:0;cursor:zoom-in;transition:transform 0.2s;" onmouseover="this.style.transform=\'scale(1.06)\'" onmouseout="this.style.transform=\'scale(1)\'">':'';
-                            finalHTML += '<div class="glass-panel card-standard acelerador-card" style="grid-column:1/-1;"><div class="acelerador-badge">NOVIDADE</div><div style="display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;"><div style="display:flex;gap:14px;align-items:flex-start;flex:1;min-width:0;"><div class="icon-glow" style="flex-shrink:0;">✨</div><div style="flex:1;min-width:0;"><h3 style="margin-top:0;">'+c.Titulo+'</h3><p class="text-muted" style="word-break:break-word;overflow-wrap:anywhere;line-height:1.7;">'+txtF+'</p></div></div>'+imgDE+'</div></div>';
+                            var imgDE = c.Imagem_URL?'<img src="'+c.Imagem_URL+'" onclick="abrirZoom(this)" loading="lazy" decoding="async" style="width:150px;height:auto;max-height:150px;object-fit:contain;border-radius:10px;flex-shrink:0;cursor:zoom-in;">':'';
+                            finalHTML += '<div class="glass-panel card-standard acelerador-card" style="grid-column:1/-1;"><div class="acelerador-badge">Atualização</div><div style="display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;"><div style="display:flex;gap:14px;align-items:flex-start;flex:1;min-width:0;"><div class="icon-glow" style="flex-shrink:0;"><i class="fas fa-star"></i></div><div style="flex:1;min-width:0;"><h3 style="margin-top:0;">'+c.Titulo+'</h3><p class="text-muted" style="word-break:break-word;overflow-wrap:anywhere;line-height:1.6;">'+txtF+'</p></div></div>'+imgDE+'</div></div>';
                         } else if(c.Tipo==='Card_Info'){
-                            finalHTML += '<div class="glass-panel card-standard" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;"><div class="icon-glow" style="margin:0 auto;">💡</div><h3>'+c.Titulo+'</h3><p class="text-muted">'+(c.Texto||'')+'</p></div>';
+                            finalHTML += '<div class="glass-panel card-standard" style="display:flex;flex-direction:column;gap:12px;"><div class="icon-glow"><i class="fas fa-info"></i></div><h3>'+c.Titulo+'</h3><p class="text-muted">'+(c.Texto||'')+'</p></div>';
                         }
                     });
                     finalHTML += '</div>';
@@ -2283,88 +2281,88 @@
 
                 // 1. COMO FUNCIONA (CICLO MENSAL)
                 finalHTML += '<div class="elite-hub-block">' +
-                    '<div class="elite-subhead"><h3 class="elite-subhead-title">📅 Como Funciona o Ciclo Mensal</h3><span class="elite-pill-tag">Revisão todo início de mês</span></div>' +
+                    '<div class="elite-subhead"><h3 class="elite-subhead-title">Como funciona o ciclo mensal</h3><span class="elite-pill-tag">Revisão todo início de mês</span></div>' +
                     '<div class="elite-timeline">' +
-                        '<div class="glass-panel elite-step"><span class="elite-step-num">1</span><h4>Mês de Avaliação</h4><p>Ao longo do mês anterior, somamos suas entregas concluídas (mínimo <b>400 pedidos</b>, com peso 2x na Frota Estratégica) e quantas semanas você ficou no <b>Score 3</b> (mínimo <b>3 semanas</b>).</p></div>' +
-                        '<div class="glass-panel elite-step"><span class="elite-step-num">2</span><h4>Apuração até o 2º Dia Útil</h4><p>Até o <b>segundo dia útil</b> de todo mês, o sistema analisa automaticamente seu desempenho do mês anterior e atualiza seu status Elite no App do Entregador.</p></div>' +
-                        '<div class="glass-panel elite-step"><span class="elite-step-num">3</span><h4>Benefícios no Mês Vigente</h4><p>Atingiu os critérios? Você aproveita todas as vantagens Elite durante todo o mês seguinte! <b>Exemplo:</b> desempenho em <i>Julho</i> ➔ acesso ao Elite em <i>Agosto</i>.</p></div>' +
+                        '<div class="glass-panel elite-step"><span class="elite-step-num">01</span><h4>Mês de avaliação</h4><p>Ao longo do mês anterior, somamos suas entregas concluídas (mínimo 400 pedidos, com peso 2x na Frota Estratégica) e quantas semanas você ficou no Score 3 (mínimo 3 semanas).</p></div>' +
+                        '<div class="glass-panel elite-step"><span class="elite-step-num">02</span><h4>Apuração até o 2º dia útil</h4><p>Até o segundo dia útil de todo mês, o sistema analisa automaticamente seu desempenho do mês anterior e atualiza seu status Elite no App do Entregador.</p></div>' +
+                        '<div class="glass-panel elite-step"><span class="elite-step-num">03</span><h4>Benefícios no mês vigente</h4><p>Ao atingir os critérios, você aproveita todas as vantagens Elite durante o mês seguinte. Exemplo: desempenho em julho garante acesso ao Elite em agosto.</p></div>' +
                     '</div>' +
                 '</div>';
 
                 // 2. TABELA COMPARATIVA: BASE GERAL X ELITE
                 var eliteCompareRows = [
-                    ['🎯 Missões Fixas ("Destravou, Ganhou")', 'Semanal'],
-                    ['🏅 Selos que valem dinheiro', 'Até R$ 3.000'],
-                    ['🚀 Promos Turbinadas (Adicional por rota)', 'Possui'],
-                    ['🎁 Sorteios Exclusivos', 'Possui'],
-                    ['📱 Plano de Celular (iFood Chip / Surf)', '20 GB (15 GB + 5 GB bônus) Grátis'],
-                    ['⛽ Desconto de Combustível', 'Possui'],
-                    ['🎟️ SESC Carteirinha Convênio', 'Possui'],
-                    ['⚡ Suporte Prioritário', 'Possui'],
-                    ['🧥 Jaqueta Exclusiva Elite', 'Possui']
+                    ['Missões fixas ("Destravou, Ganhou")', 'Semanal'],
+                    ['Selos que valem dinheiro', 'Até R$ 3.000'],
+                    ['Promos turbinadas (Adicional por rota)', 'Possui'],
+                    ['Sorteios exclusivos', 'Possui'],
+                    ['Plano de celular (iFood Chip / Surf)', '20 GB (15 GB + 5 GB bônus) grátis'],
+                    ['Desconto de combustível', 'Possui'],
+                    ['SESC carteirinha convênio', 'Possui'],
+                    ['Suporte prioritário', 'Possui'],
+                    ['Jaqueta exclusiva Elite', 'Possui']
                 ];
                 finalHTML += '<div class="elite-hub-block">' +
-                    '<div class="elite-subhead"><h3 class="elite-subhead-title">💎 Benefícios: Base Geral × Elite (EntreGô)</h3><span class="elite-pill-tag">9 vantagens exclusivas</span></div>' +
-                    '<div class="elite-compare-wrap"><table class="elite-compare-table"><thead><tr><th>Benefício</th><th class="col-base">Base Geral</th><th class="col-elite">⭐ Elite (EntreGô)</th></tr></thead><tbody>';
+                    '<div class="elite-subhead"><h3 class="elite-subhead-title">Benefícios: Base Geral × Elite (EntreGô)</h3><span class="elite-pill-tag">9 vantagens exclusivas</span></div>' +
+                    '<div class="elite-compare-wrap"><table class="elite-compare-table"><thead><tr><th>Benefício</th><th class="col-base">Base Geral</th><th class="col-elite">Elite (EntreGô)</th></tr></thead><tbody>';
                 eliteCompareRows.forEach(function(row){
-                    finalHTML += '<tr><td><b>'+row[0]+'</b></td><td class="col-base">✕ Não possui</td><td class="col-elite"><span class="elite-check-pill">✓ '+row[1]+'</span></td></tr>';
+                    finalHTML += '<tr><td>'+row[0]+'</td><td class="col-base">Não possui</td><td class="col-elite"><span class="elite-check-pill">'+row[1]+'</span></td></tr>';
                 });
                 finalHTML += '</tbody></table></div></div>';
 
                 // 3. SELOS ELITE (ATÉ R$ 3.000)
                 finalHTML += '<div class="elite-hub-block">' +
-                    '<div class="elite-subhead"><h3 class="elite-subhead-title">🏅 Selos Elite — Até R$ 3.000 em Prêmio</h3><span class="elite-pill-tag">Edição 2026 · 2º Semestre (Jul a Dez)</span></div>' +
+                    '<div class="elite-subhead"><h3 class="elite-subhead-title">Selos Elite — até R$ 3.000 em prêmio</h3><span class="elite-pill-tag">Edição 2026 · 2º semestre (jul a dez)</span></div>' +
                     '<div class="elite-seals-rules">' +
-                        '<div class="glass-panel elite-step"><span class="elite-step-num">1</span><h4>1 Selo por Mês</h4><p>Todo mês em que você se mantém classificado como <b>Elite EntreGô</b>, você ganha automaticamente <b>1 selo</b> no início do mês.</p></div>' +
-                        '<div class="glass-panel elite-step"><span class="elite-step-num">+2</span><h4>Até 2 Selos Extras</h4><p>Em alguns meses, desafios especiais de pedidos informados previamente garantem <b>selos extras</b> para acelerar sua premiação.</p></div>' +
-                        '<div class="glass-panel elite-step"><span class="elite-step-num">8</span><h4>Até 8 Selos no Semestre</h4><p>Funciona de <b>julho a dezembro</b>. Acumule a partir de 5 selos completos para destravar o prêmio em dinheiro no fim da edição!</p></div>' +
+                        '<div class="glass-panel elite-step"><span class="elite-step-num">1</span><h4>1 selo por mês</h4><p>Todo mês em que você se mantém classificado como Elite EntreGô, você recebe automaticamente 1 selo no início do mês.</p></div>' +
+                        '<div class="glass-panel elite-step"><span class="elite-step-num">+2</span><h4>Até 2 selos extras</h4><p>Em alguns meses, desafios especiais de pedidos informados previamente garantem selos extras para acelerar sua premiação.</p></div>' +
+                        '<div class="glass-panel elite-step"><span class="elite-step-num">8</span><h4>Até 8 selos no semestre</h4><p>Funciona de julho a dezembro. Acumule a partir de 5 selos completos para liberar o prêmio em dinheiro no fim da edição.</p></div>' +
                     '</div>' +
                     '<div class="elite-seals-tiers">' +
-                        '<div class="glass-panel elite-tier-card"><div class="elite-tier-badge">🥉 5 Selos</div><div class="elite-tier-value">R$ 1.500</div><div class="elite-tier-note">Prêmio liberado a partir do 5º selo</div></div>' +
-                        '<div class="glass-panel elite-tier-card"><div class="elite-tier-badge">🥈 6 Selos</div><div class="elite-tier-value">R$ 2.000</div><div class="elite-tier-note">6 selos completos</div></div>' +
-                        '<div class="glass-panel elite-tier-card"><div class="elite-tier-badge">🥇 7 Selos</div><div class="elite-tier-value">R$ 2.500</div><div class="elite-tier-note">7 selos completos</div></div>' +
-                        '<div class="glass-panel elite-tier-card tier-max"><div class="elite-tier-badge">👑 8 Selos · Máximo</div><div class="elite-tier-value">R$ 3.000</div><div class="elite-tier-note">Premiação máxima da edição</div></div>' +
+                        '<div class="glass-panel elite-tier-card"><div class="elite-tier-badge">5 selos</div><div class="elite-tier-value">R$ 1.500</div><div class="elite-tier-note">Liberado a partir do 5º selo</div></div>' +
+                        '<div class="glass-panel elite-tier-card"><div class="elite-tier-badge">6 selos</div><div class="elite-tier-value">R$ 2.000</div><div class="elite-tier-note">6 selos completos</div></div>' +
+                        '<div class="glass-panel elite-tier-card"><div class="elite-tier-badge">7 selos</div><div class="elite-tier-value">R$ 2.500</div><div class="elite-tier-note">7 selos completos</div></div>' +
+                        '<div class="glass-panel elite-tier-card tier-max"><div class="elite-tier-badge">8 selos · máximo</div><div class="elite-tier-value">R$ 3.000</div><div class="elite-tier-note">Premiação máxima da edição</div></div>' +
                     '</div>' +
                 '</div>';
 
                 // 4. GUIA PRÁTICO: ACOMPANHAMENTO, IFOOD CHIP & SCORE PAUSADO
                 finalHTML += '<div class="elite-hub-block">' +
-                    '<div class="elite-subhead"><h3 class="elite-subhead-title">🧭 Guia Prático do Entregador Elite</h3><span class="elite-pill-tag">App · Chip · Suporte</span></div>' +
+                    '<div class="elite-subhead"><h3 class="elite-subhead-title">Guia prático do entregador Elite</h3><span class="elite-pill-tag">App · Chip · Suporte</span></div>' +
                     '<div class="elite-guide-grid">' +
-                        '<div class="glass-panel card-standard"><div class="elite-card-header" style="margin-bottom:10px;"><div class="icon-glow">📊</div><div><h3 style="margin-top:0;">Acompanhar Progresso</h3></div></div><p class="text-muted">No <b>App do Entregador</b>, acesse a página do <b>Programa Elite</b> e clique em <b>“Meus Objetivos”</b>. Lá você acompanha em tempo real quantos pedidos entregou e quantas semanas já soma no Score 3.</p></div>' +
-                        '<div class="glass-panel card-standard"><div class="elite-card-header" style="margin-bottom:10px;"><div class="icon-glow">📱</div><div><h3 style="margin-top:0;">iFood Chip Grátis (Surf)</h3></div></div><p class="text-muted"><b>20 GB (15 GB + 5 GB bônus)</b> cumulativos grátis/mês + ligações ilimitadas (041), App iFood Entregadores, WhatsApp, Waze ilimitados + Skeelo. Peça em <b>“Vantagens do Mês” ➔ “Plano de celular grátis”</b>.<br><br><b>Suporte Surf:</b> *288 (iFood Chip) · 10543 (outras operadoras) · WhatsApp <b>(11) 92000-6010</b>.</p></div>' +
-                        '<div class="glass-panel card-standard"><div class="elite-card-header" style="margin-bottom:10px;"><div class="icon-glow">⏸️</div><div><h3 style="margin-top:0;">Score Pausado & Manutenção</h3></div></div><p class="text-muted">Se o seu Score estiver pausado, ele mantém o nível da semana anterior à pausa (válido para Elite). <b>Atenção:</b> mesmo com Score pausado, continua obrigatório atingir a <b>meta mínima de 400 pedidos</b> no mês para manter o status.</p></div>' +
+                        '<div class="glass-panel card-standard"><div class="elite-card-header" style="margin-bottom:10px;"><div class="icon-glow"><i class="fas fa-chart-line"></i></div><div><h3 style="margin-top:0;">Acompanhar progresso</h3></div></div><p class="text-muted">No App do Entregador, acesse a página do Programa Elite e clique em “Meus Objetivos”. Lá você acompanha em tempo real quantos pedidos entregou e quantas semanas soma no Score 3.</p></div>' +
+                        '<div class="glass-panel card-standard"><div class="elite-card-header" style="margin-bottom:10px;"><div class="icon-glow"><i class="fas fa-sim-card"></i></div><div><h3 style="margin-top:0;">iFood Chip grátis (Surf)</h3></div></div><p class="text-muted">20 GB (15 GB + 5 GB bônus) cumulativos grátis por mês, ligações ilimitadas (041), App iFood Entregadores, WhatsApp, Waze ilimitados e Skeelo. Peça em “Vantagens do Mês” → “Plano de celular grátis”.<br><br>Suporte Surf: *288 (iFood Chip) · 10543 (outras operadoras) · WhatsApp (11) 92000-6010.</p></div>' +
+                        '<div class="glass-panel card-standard"><div class="elite-card-header" style="margin-bottom:10px;"><div class="icon-glow"><i class="fas fa-pause"></i></div><div><h3 style="margin-top:0;">Score pausado e manutenção</h3></div></div><p class="text-muted">Se o seu Score estiver pausado, ele mantém o nível da semana anterior à pausa (válido para Elite). Mesmo com Score pausado, continua obrigatório atingir a meta mínima de 400 pedidos no mês para manter o status.</p></div>' +
                     '</div>' +
                 '</div>';
 
                 // 5. FAQ OFICIAL COMPLETO (TODAS AS 18 PERGUNTAS)
                 var eliteFaqs = [
                     { cat: 'regras', label: 'Regras', q: 'O que é o Elite?', a: 'O Elite é o programa de recompensas para quem se destaca nas entregas. Ele oferece vantagens exclusivas, que você pode alcançar cumprindo critérios de desempenho.' },
-                    { cat: 'regras', label: 'Regras', q: 'Quem pode participar?', a: 'Entregadores(as) ativos(as) no app cadastrados como entregadores EntreGô em um de seus franqueados, nas praças em que o programa Elite está disponível. Observação: a participação não é obrigatória, mas essa é uma oportunidade única de ganhos e recompensas exclusivas!' },
+                    { cat: 'regras', label: 'Regras', q: 'Quem pode participar?', a: 'Entregadores(as) ativos(as) no app cadastrados como entregadores EntreGô em um de seus franqueados, nas praças em que o programa Elite está disponível. A participação não é obrigatória.' },
                     { cat: 'regras', label: 'Regras', q: 'Em quais cidades o Programa Elite está disponível?', a: 'São Paulo, Barueri – SP, Guarulhos – SP e Campinas – SP.' },
                     { cat: 'regras', label: 'Regras', q: 'Quanto tempo dura o Elite?', a: 'O programa estará ativo a partir da data de lançamento em cada cidade e permanecerá vigente por tempo indeterminado. A EntreGô poderá cancelar ou alterar a vigência da ação a seu exclusivo critério e a qualquer tempo.' },
                     { cat: 'regras', label: 'Regras', q: 'O que é preciso para participar do programa?', a: 'Ser entregador(a) MEI, cadastrado na EntreGô e estar ativo(a) na plataforma iFood para entregadores(as) nas praças de São Paulo, Barueri, Guarulhos ou Campinas.' },
                     { cat: 'regras', label: 'Regras', q: 'Com que frequência os critérios do Elite são avaliados?', a: 'Todos os meses, no início do mês (até o 2º dia útil), o nível é atualizado considerando o desempenho do mês anterior e você consegue conferir se continua sendo Elite ou se não é mais elegível.' },
                     { cat: 'regras', label: 'Regras', q: 'O que acontece se eu não atingir a quantidade mínima de pedidos?', a: 'Se você não atingir o número mínimo de pedidos exigido pelo programa (400 pedidos no mês), poderá perder as vantagens do seu nível. Em situações excepcionais, a EntreGô pode decidir manter algumas vantagens.' },
                     { cat: 'regras', label: 'Regras', q: 'O que acontece se eu for um Elite e meu Score tiver pausado?', a: 'Quando seu Score está pausado, ele permanece no mesmo nível que você recebeu na semana anterior à pausa. Sendo um Elite, isso continua válido. No entanto, ainda é necessário atingir o número mínimo de pedidos para se manter no mesmo nível.' },
-                    { cat: 'regras', label: 'Regras', q: 'Como acompanho meu progresso?', a: 'Basta acessar a página do Programa Elite através do App do Entregador e clicar em “Meus Objetivos”. É nessa tela que você verá o número de pedidos entregues e o número de semanas no Score 3.' },
+                    { cat: 'regras', label: 'Regras', q: 'Como acompanho meu progresso?', a: 'Acesse a página do Programa Elite através do App do Entregador e clique em “Meus Objetivos”. É nessa tela que você verá o número de pedidos entregues e o número de semanas no Score 3.' },
                     { cat: 'beneficios', label: 'Benefícios', q: 'Onde posso conferir as vantagens de cada nível?', a: 'Você pode acessar suas vantagens Elite clicando em “Vantagens do Mês” na página oficial do Programa.' },
                     { cat: 'beneficios', label: 'Benefícios', q: 'O que é o "Destravou, Ganhou" do Elite?', a: 'As missões do “Destravou, Ganhou” são enviadas semanalmente e com ganhos turbinados somente para os entregadores Elite. Para ganhar o dinheiro extra é necessário completar o número de entregas estabelecidas dentro do prazo, nos horários determinados e dentro da praça correspondente.' },
                     { cat: 'beneficios', label: 'Benefícios', q: 'O que são as "Adicional por rota" do Elite?', a: 'Um valor fixo especial para entregadores Elite é adicionado ao valor total da rota completa, em corridas completas feitas durante o período da promoção.' },
                     { cat: 'beneficios', label: 'Benefícios', q: 'O que é o "Acelerador de Pedidos" do Elite?', a: 'É uma mecânica válida para todos os entregadores de Franquia que realizarem entregas em turnos de escalas da Frota Estratégica. Cada pedido realizado em restaurantes parceiros da Frota Estratégica contará como 2 (dois) pedidos na contagem de Pedidos do Programa Elite.' },
                     { cat: 'selos', label: 'Selos Elite', q: 'O que são e como conseguir os Selos Elite?', a: 'Os Selos são conquistas acumuladas ao longo dos meses no Elite. Ao se manter no programa, o entregador é classificado mensalmente como Elite (conforme pedidos e semanas no Score 3) e recebe 1 selo por mês no início do mês. Além desses, selos extras são disponibilizados durante a edição através de missões de pedidos informadas previamente.' },
-                    { cat: 'selos', label: 'Selos Elite', q: 'O que eu ganho com os Selos Elite?', a: 'Suas conquistas acumuladas viram dinheiro e podem chegar até R$ 3.000,00 no fim da edição 2026 – 2º semestre. O prêmio em dinheiro está disponível a partir do 5º selo completo:<br>• <b>5 selos:</b> R$ 1.500,00<br>• <b>6 selos:</b> R$ 2.000,00<br>• <b>7 selos:</b> R$ 2.500,00<br>• <b>8 selos:</b> R$ 3.000,00' },
-                    { cat: 'chip', label: 'iFood Chip', q: 'Quais as vantagens que o iFood Chip oferece?', a: 'Para quem é Elite, o iFood Chip possui ligações ilimitadas utilizando o 041, App iFood para Entregadores, WhatsApp e Waze ilimitados + Skeelo: <b>20 GB (15 GB + 5 GB bônus)</b> em um plano gratuito mensal. Os gigas são cumulativos.' },
+                    { cat: 'selos', label: 'Selos Elite', q: 'O que eu ganho com os Selos Elite?', a: 'Suas conquistas acumuladas viram dinheiro e podem chegar até R$ 3.000,00 no fim da edição 2026 – 2º semestre. O prêmio em dinheiro está disponível a partir do 5º selo completo:<br>• 5 selos: R$ 1.500,00<br>• 6 selos: R$ 2.000,00<br>• 7 selos: R$ 2.500,00<br>• 8 selos: R$ 3.000,00' },
+                    { cat: 'chip', label: 'iFood Chip', q: 'Quais as vantagens que o iFood Chip oferece?', a: 'Para quem é Elite, o iFood Chip possui ligações ilimitadas utilizando o 041, App iFood para Entregadores, WhatsApp e Waze ilimitados + Skeelo: 20 GB (15 GB + 5 GB bônus) em um plano gratuito mensal. Os gigas são cumulativos.' },
                     { cat: 'chip', label: 'iFood Chip', q: 'Como adquirir meu iFood Chip?', a: 'Acesse a Página do Elite, toque em “Vantagens do Mês”, depois em “Plano de celular grátis”, siga para o site da Surf onde preencherá os dados cadastrais e receberá o chip em sua residência.' },
-                    { cat: 'chip', label: 'iFood Chip', q: 'O que fazer se meu Chip não chegou ou perdi meu chip?', a: 'Entre em contato com o time de suporte da Surf:<br>• <b>*288</b> (cliente iFood Chip)<br>• <b>10543</b> (outras operadoras)<br>• <b>WhatsApp:</b> (11) 92000-6010' }
+                    { cat: 'chip', label: 'iFood Chip', q: 'O que fazer se meu Chip não chegou ou perdi meu chip?', a: 'Entre em contato com o time de suporte da Surf:<br>• *288 (cliente iFood Chip)<br>• 10543 (outras operadoras)<br>• WhatsApp: (11) 92000-6010' }
                 ];
 
                 finalHTML += '<div class="elite-hub-block" id="elite-faq">' +
-                    '<div class="elite-subhead"><h3 class="elite-subhead-title">❓ Perguntas Frequentes (FAQ Oficial Elite)</h3><span class="elite-pill-tag">18 dúvidas respondidas</span></div>' +
+                    '<div class="elite-subhead"><h3 class="elite-subhead-title">Perguntas frequentes</h3><span class="elite-pill-tag">18 dúvidas respondidas</span></div>' +
                     '<div class="elite-faq-filters">' +
                         '<button type="button" class="elite-faq-chip active" onclick="filtrarEliteFaq(\'todas\', this)">Todas (18)</button>' +
-                        '<button type="button" class="elite-faq-chip" onclick="filtrarEliteFaq(\'regras\', this)">Regras & Critérios (9)</button>' +
-                        '<button type="button" class="elite-faq-chip" onclick="filtrarEliteFaq(\'beneficios\', this)">Benefícios & Promos (4)</button>' +
+                        '<button type="button" class="elite-faq-chip" onclick="filtrarEliteFaq(\'regras\', this)">Regras e critérios (9)</button>' +
+                        '<button type="button" class="elite-faq-chip" onclick="filtrarEliteFaq(\'beneficios\', this)">Benefícios e promos (4)</button>' +
                         '<button type="button" class="elite-faq-chip" onclick="filtrarEliteFaq(\'selos\', this)">Selos Elite (2)</button>' +
                         '<button type="button" class="elite-faq-chip" onclick="filtrarEliteFaq(\'chip\', this)">iFood Chip (3)</button>' +
                     '</div>' +
@@ -2372,8 +2370,8 @@
                 eliteFaqs.forEach(function(item, idx){
                     finalHTML += '<div class="glass-panel elite-faq-item'+(idx===0?' open':'')+'" data-faq-cat="'+item.cat+'">' +
                         '<button type="button" class="elite-faq-btn" onclick="toggleEliteFaq(this)">' +
-                            '<span class="elite-faq-q-left"><span class="elite-faq-num">'+(idx+1)+'</span><span>'+item.q+' <span class="elite-faq-cat-tag">'+item.label+'</span></span></span>' +
-                            '<span class="elite-faq-chevron">▼</span>' +
+                            '<span class="elite-faq-q-left"><span class="elite-faq-num">'+String(idx+1).padStart(2,'0')+'</span><span>'+item.q+' <span class="elite-faq-cat-tag">'+item.label+'</span></span></span>' +
+                            '<span class="elite-faq-chevron"><i class="fas fa-chevron-down"></i></span>' +
                         '</button>' +
                         '<div class="elite-faq-answer">'+item.a+'</div>' +
                     '</div>';
