@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#145338"/>
+      <stop offset="100%" stop-color="#5a0f1d"/>
+    </linearGradient>
+    <linearGradient id="tree" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22e078"/>
+      <stop offset="100%" stop-color="#0d7a40"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF099"/>
+      <stop offset="100%" stop-color="#FFB800"/>
+    </linearGradient>
+  </defs>
+  <!-- Fundo arredondado com borda dourada -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#FFD028" stroke-width="2.5"/>
+  <!-- Tronco -->
+  <rect x="27" y="48" width="10" height="8" rx="2" fill="#7A4B2A"/>
+  <!-- Árvore de Natal em 3 camadas -->
+  <polygon points="32,14 14,34 50,34" fill="url(#tree)"/>
+  <polygon points="32,22 11,43 53,43" fill="url(#tree)"/>
+  <polygon points="32,31 9,51 55,51" fill="url(#tree)"/>
+  <!-- Estrela dourada no topo -->
+  <polygon points="32,6 34.4,11.4 40.2,12 35.8,15.8 37.2,21.4 32,18.4 26.8,21.4 28.2,15.8 23.8,12 29.6,11.4" fill="url(#gold)"/>
+  <!-- Bolinhas natalinas -->
+  <circle cx="26" cy="29" r="2.6" fill="#FF2A44"/>
+  <circle cx="38" cy="31" r="2.4" fill="#FFD028"/>
+  <circle cx="22" cy="40" r="2.6" fill="#FFD028"/>
+  <circle cx="33" cy="39" r="2.8" fill="#FF2A44"/>
+  <circle cx="43" cy="41" r="2.5" fill="#FFFFFF"/>
+  <circle cx="20" cy="48" r="2.6" fill="#FF2A44"/>
+  <circle cx="31" cy="47" r="2.5" fill="#FFD028"/>
+  <circle cx="44" cy="48" r="2.6" fill="#FF2A44"/>
+</svg>
