@@ -1,0 +1,595 @@
+/* ============================================================================
+   TEMA ANO NOVO 2027 VIBRANTE — MANUAL DA OPERAÇÃO / ENTREGÔ
+   Paleta: Azul Meia-Noite, Ouro Champanhe Brilhante, Prata Estelar & Fogos
+   Aplicado de forma não-destrutiva em index.html, metricas.html, garantido.html e reportes.html
+   ============================================================================ */
+
+:root {
+    /* Tokens principais (index.html, garantido.html, reportes.html) */
+    --azul-escuro: #080d29 !important;
+    --azul-card: rgba(16, 22, 62, 0.78) !important;
+    --azul-principal: #5CE1FF !important;        /* Prata / Ciano Estelar */
+    --azul-intermediario: #3B4CCA !important;    /* Índigo Real */
+    --menta-viva: #FFD740 !important;            /* Ouro Champanhe Vibrante */
+    --menta-glow: rgba(255, 215, 64, 0.62) !important;
+    --menta-suave: #FFF4B8 !important;           /* Champanhe Claro */
+    --azul-gelo: #F5F1E6 !important;             /* Marfim Luminoso */
+    --branco: #ffffff !important;
+    --vermelho-ifood: #FF4D8D !important;
+    --vermelho-glow: rgba(255, 77, 141, 0.5) !important;
+
+    /* Tokens semânticos v2 (index.html) */
+    --bg: #080d29 !important;
+    --surface: rgba(16, 22, 62, 0.76) !important;
+    --surface-flat: rgba(22, 30, 78, 0.7) !important;
+    --text: #ffffff !important;
+    --text-muted: #F4EFE2 !important;
+    --accent: #FFD740 !important;
+    --accent-soft: rgba(255, 215, 64, 0.18) !important;
+    --border-subtle: rgba(255, 215, 64, 0.2) !important;
+    --border-accent: rgba(255, 215, 64, 0.48) !important;
+
+    --shadow-glow: 0 0 32px rgba(255, 215, 64, 0.4) !important;
+    --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.4), 0 1px 0 rgba(255, 215, 64, 0.16) inset !important;
+    --shadow-card-hover: 0 16px 40px rgba(0, 0, 0, 0.48), 0 0 28px rgba(255, 215, 64, 0.32), 0 0 0 1.5px rgba(255, 215, 64, 0.6) !important;
+
+    /* Tokens metricas.html */
+    --bg-dark: #080d29 !important;
+    --bg-card: rgba(16, 22, 62, 0.78) !important;
+    --primary: #FFD740 !important;
+    --primary-glow: rgba(255, 215, 64, 0.58) !important;
+    --secondary: #5CE1FF !important;
+    --text-main: #ffffff !important;
+    --border-color: rgba(255, 215, 64, 0.3) !important;
+
+    /* Tokens reportes.html */
+    --status-blue-bg: rgba(255, 215, 64, 0.2) !important;
+    --status-blue-text: #FFD740 !important;
+
+    /* Extras Ano Novo 2027 */
+    --ny-ouro: #FFD740;
+    --ny-ouro-quente: #FFA800;
+    --ny-ciano: #5CE1FF;
+    --ny-magenta: #D96BFF;
+    --ny-noite: #080d29;
+}
+
+/* ============================================================================
+   FUNDO PRINCIPAL & NOITE DE RÉVEILLON VIBRANTE
+   ============================================================================ */
+body {
+    background: linear-gradient(155deg, #091036 0%, #1d124a 38%, #0d1b4d 72%, #070b22 100%) !important;
+    background-attachment: fixed !important;
+}
+
+body::before {
+    background:
+        radial-gradient(ellipse 95% 55% at 50% -5%, rgba(255, 215, 64, 0.36) 0%, rgba(217, 107, 255, 0.22) 38%, transparent 72%),
+        radial-gradient(circle 720px at 88% 85%, rgba(92, 225, 255, 0.28) 0%, transparent 62%),
+        radial-gradient(circle 600px at 10% 65%, rgba(217, 107, 255, 0.26) 0%, transparent 62%),
+        radial-gradient(circle 480px at 50% 48%, rgba(255, 215, 64, 0.1) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(9, 16, 54, 0.22) 0%, rgba(7, 11, 34, 0.68) 100%) !important;
+}
+
+body::after {
+    background:
+        radial-gradient(circle 580px at 16% 24%, rgba(255, 215, 64, 0.16) 0%, transparent 68%),
+        radial-gradient(circle 740px at 84% 66%, rgba(92, 225, 255, 0.18) 0%, transparent 68%) !important;
+}
+
+.dot-grid {
+    background-image: radial-gradient(circle, rgba(255, 232, 133, 0.22) 1.4px, transparent 1.4px) !important;
+}
+
+/* Raios de luz dourados e estelares no Hero (index.html) */
+.light-ray {
+    background: linear-gradient(180deg, rgba(255, 215, 64, 0.32) 0%, rgba(92, 225, 255, 0.12) 55%, transparent 100%) !important;
+}
+.ray-2 {
+    background: linear-gradient(180deg, rgba(217, 107, 255, 0.26) 0%, rgba(255, 215, 64, 0.12) 55%, transparent 100%) !important;
+}
+
+/* Scrollbar Ouro & Prata Estelar */
+::-webkit-scrollbar-track {
+    background: rgba(8, 13, 41, 0.92) !important;
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #FFD740, #5CE1FF, #D96BFF) !important;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ny-ouro) !important;
+    box-shadow: 0 0 12px var(--ny-ouro) !important;
+}
+
+/* ============================================================================
+   LOADER & LOGIN
+   ============================================================================ */
+#loader {
+    background: radial-gradient(circle at 50% 40%, #1d124a 0%, #080d29 100%) !important;
+}
+.loader-bar-wrap {
+    background: rgba(255, 215, 64, 0.2) !important;
+}
+.loader-bar-fill {
+    background: linear-gradient(90deg, #FFD740, #5CE1FF, #D96BFF) !important;
+    box-shadow: 0 0 18px rgba(255, 215, 64, 0.85) !important;
+}
+
+#login-container::before {
+    background: radial-gradient(circle 520px at 50% 45%, rgba(255, 215, 64, 0.3) 0%, rgba(217, 107, 255, 0.16) 45%, transparent 72%) !important;
+}
+.login-box {
+    background: rgba(16, 22, 62, 0.88) !important;
+    border-color: rgba(255, 215, 64, 0.45) !important;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 40px rgba(255, 215, 64, 0.22) !important;
+}
+.login-box img {
+    filter: drop-shadow(0 0 22px rgba(255, 215, 64, 0.55)) !important;
+}
+.login-input {
+    background: rgba(9, 14, 42, 0.8) !important;
+    border-color: rgba(255, 215, 64, 0.35) !important;
+}
+.login-input:focus {
+    border-color: var(--ny-ouro) !important;
+    box-shadow: 0 0 0 3px rgba(255, 215, 64, 0.26) !important;
+}
+.login-btn {
+    background: linear-gradient(135deg, #FFD740 0%, #FFA800 100%) !important;
+    color: #0b102c !important;
+    border: 1.5px solid rgba(255, 245, 184, 0.8) !important;
+    box-shadow: 0 8px 26px rgba(255, 215, 64, 0.45) !important;
+}
+.login-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #ffe26b 0%, #ffb726 100%) !important;
+    box-shadow: 0 10px 32px rgba(255, 215, 64, 0.6), 0 0 20px rgba(92, 225, 255, 0.35) !important;
+}
+.login-spinner {
+    border-top-color: var(--ny-ouro) !important;
+}
+
+/* ============================================================================
+   HEADER, LUZES CINTILANTES DE RÉVEILLON & SELO 2027 NO LOGO
+   ============================================================================ */
+header {
+    background: linear-gradient(90deg, rgba(11, 18, 56, 0.94) 0%, rgba(34, 18, 74, 0.94) 50%, rgba(11, 18, 56, 0.94) 100%) !important;
+    border-bottom: 1.5px solid rgba(255, 215, 64, 0.4) !important;
+    box-shadow: 0 1px 0 rgba(255, 215, 64, 0.18), 0 8px 34px rgba(0, 0, 0, 0.48) !important;
+}
+header.scrolled {
+    background: linear-gradient(90deg, rgba(9, 15, 48, 0.97) 0%, rgba(29, 15, 64, 0.97) 50%, rgba(9, 15, 48, 0.97) 100%) !important;
+    border-bottom-color: rgba(255, 215, 64, 0.55) !important;
+}
+header::before {
+    background: linear-gradient(90deg, #5CE1FF, #FFD740, #D96BFF, #FFF5B8, #5CE1FF, #FFD740) !important;
+    height: 3px !important;
+}
+header::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 64, 0.55), transparent) !important;
+}
+
+/* Fio de luzinhas estelares abaixo do header */
+.anonovo-lights-bar {
+    position: fixed;
+    top: 68px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    pointer-events: none;
+    z-index: 99;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    overflow: hidden;
+    padding: 0 12px;
+}
+.anonovo-lights-bar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: rgba(255, 215, 64, 0.35);
+}
+.ny-spark {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    position: relative;
+    animation: nyTwinkle 2.1s ease-in-out infinite;
+    opacity: 0.95;
+}
+.ny-spark.gold {
+    background: #FFD740;
+    box-shadow: 0 0 12px 3px rgba(255, 215, 64, 0.95);
+    animation-delay: 0s;
+}
+.ny-spark.cyan {
+    background: #5CE1FF;
+    box-shadow: 0 0 12px 3px rgba(92, 225, 255, 0.9);
+    animation-delay: 0.55s;
+}
+.ny-spark.violet {
+    background: #E082FF;
+    box-shadow: 0 0 12px 3px rgba(224, 130, 255, 0.9);
+    animation-delay: 1.1s;
+}
+.ny-spark.champagne {
+    background: #FFF7D6;
+    box-shadow: 0 0 12px 3px rgba(255, 247, 214, 0.95);
+    animation-delay: 1.65s;
+}
+
+@keyframes nyTwinkle {
+    0%, 100% { opacity: 1; transform: scale(1.12); }
+    50% { opacity: 0.35; transform: scale(0.78); }
+}
+
+/* Selo 2027 dourado no logo do cabeçalho */
+.ny-logo-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.ny-year-badge {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    padding: 1px 6px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #FFD740, #FFA800);
+    color: #0b102c;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1.3;
+    pointer-events: none;
+    z-index: 3;
+    box-shadow: 0 2px 8px rgba(255, 215, 64, 0.65);
+    border: 1px solid #FFF7D6;
+}
+
+/* Menu, Dropdowns e Busca */
+.menu-indicator {
+    background: rgba(255, 215, 64, 0.18) !important;
+    border-color: rgba(255, 215, 64, 0.55) !important;
+}
+.menu a:hover, .menu a.active-link {
+    color: var(--ny-ouro) !important;
+    background: rgba(255, 215, 64, 0.16) !important;
+}
+.dropdown-menu-rich, .menu-submenu, .mobile-nav {
+    background: rgba(14, 20, 58, 0.96) !important;
+    border-color: rgba(255, 215, 64, 0.4) !important;
+    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.55), 0 0 20px rgba(92, 225, 255, 0.16) !important;
+}
+.dropdown-item-rich:hover, .menu-submenu a:hover, .mobile-nav a:hover, .mobile-nav a:focus {
+    background: rgba(255, 215, 64, 0.16) !important;
+    color: var(--ny-ouro) !important;
+}
+.search-input, .search-field input {
+    background: rgba(9, 14, 42, 0.76) !important;
+    border-color: rgba(255, 215, 64, 0.35) !important;
+}
+.search-input:focus, .search-field input:focus {
+    border-color: rgba(255, 215, 64, 0.85) !important;
+    box-shadow: 0 0 0 3px rgba(255, 215, 64, 0.22) !important;
+}
+.search-inside button:hover {
+    background: rgba(255, 215, 64, 0.22) !important;
+}
+.hamburger {
+    border-color: rgba(255, 215, 64, 0.48) !important;
+    color: var(--ny-ouro) !important;
+}
+
+/* ============================================================================
+   HERO & TEXTOS NEON
+   ============================================================================ */
+.text-neon, .hero span, header .logo .title span {
+    color: var(--ny-ouro) !important;
+    text-shadow: 0 0 32px rgba(255, 215, 64, 0.75), 0 0 12px rgba(92, 225, 255, 0.4) !important;
+}
+.hero::before {
+    background: radial-gradient(circle, rgba(255, 215, 64, 0.32) 0%, rgba(217, 107, 255, 0.2) 38%, rgba(92, 225, 255, 0.14) 60%, transparent 76%) !important;
+}
+.hero-badge {
+    border-color: rgba(255, 215, 64, 0.8) !important;
+    color: #FFF7D6 !important;
+    background: linear-gradient(90deg, rgba(255, 215, 64, 0.28), rgba(217, 107, 255, 0.26), rgba(92, 225, 255, 0.24)) !important;
+    box-shadow: 0 0 28px rgba(255, 215, 64, 0.38), 0 0 14px rgba(92, 225, 255, 0.24) !important;
+}
+
+/* ============================================================================
+   CARDS, GLASS PANELS, ACCORDIONS & ELEMENTOS DE CONTEÚDO
+   ============================================================================ */
+.glass-panel, .card-stat, .table-card, .stat-card, .praca-metrica-card,
+.kpi-card, .news-card-column, .filters-container, .jira-toolbar,
+.news-modal-box, .termos-modal-box {
+    background: linear-gradient(155deg, rgba(16, 24, 68, 0.8) 0%, rgba(34, 18, 72, 0.72) 100%) !important;
+    border-color: rgba(255, 215, 64, 0.3) !important;
+}
+.glass-panel:hover:not(.flip-front):not(.flip-back),
+.card-stat:hover, .stat-card:hover, .praca-metrica-card:hover,
+.kpi-card:hover, .news-card-column:hover {
+    border-color: rgba(255, 215, 64, 0.75) !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 28px rgba(255, 215, 64, 0.28), 0 0 14px rgba(92, 225, 255, 0.2) !important;
+}
+
+.icon-glow, .card-stat-icon.total, .type-icon {
+    background: linear-gradient(135deg, rgba(255, 215, 64, 0.24), rgba(92, 225, 255, 0.22)) !important;
+    color: var(--ny-ouro) !important;
+    box-shadow: 0 0 18px rgba(255, 215, 64, 0.25) inset !important;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #FFD740, #5CE1FF, #D96BFF) !important;
+    box-shadow: 0 0 18px rgba(255, 215, 64, 0.75) !important;
+}
+.acelerador-card {
+    border-color: rgba(255, 215, 64, 0.7) !important;
+}
+.acelerador-badge {
+    background: linear-gradient(90deg, #FFD740, #FFA800) !important;
+    color: #0b102c !important;
+    box-shadow: 0 4px 18px rgba(255, 215, 64, 0.48) !important;
+}
+.equation-box {
+    border-color: rgba(255, 215, 64, 0.35) !important;
+}
+.eq-result {
+    background: rgba(255, 215, 64, 0.22) !important;
+    color: var(--ny-ouro) !important;
+    border-color: rgba(255, 215, 64, 0.55) !important;
+}
+.proc-intro, .proc-important {
+    background: linear-gradient(135deg, rgba(255, 215, 64, 0.14), rgba(92, 225, 255, 0.12)) !important;
+    border-color: rgba(255, 215, 64, 0.45) !important;
+}
+
+.praca-divider {
+    color: var(--ny-ouro) !important;
+    border-left-color: #5CE1FF !important;
+    text-shadow: 0 0 18px rgba(255, 215, 64, 0.45) !important;
+}
+
+/* Accordions */
+.accordion-item, .dedicado-accordion {
+    background: linear-gradient(155deg, rgba(16, 24, 68, 0.78) 0%, rgba(32, 18, 68, 0.72) 100%) !important;
+    border-color: rgba(255, 215, 64, 0.28) !important;
+}
+.accordion-item:hover, .accordion-item.active, .dedicado-accordion:hover {
+    border-color: rgba(255, 215, 64, 0.68) !important;
+}
+.accordion-header:hover, .dedicado-header:hover {
+    background: rgba(255, 215, 64, 0.12) !important;
+}
+.accordion-alert {
+    background: rgba(217, 107, 255, 0.18) !important;
+    border-color: rgba(217, 107, 255, 0.5) !important;
+}
+
+/* Botões de Praça, Filtros, Mapas e Paginação */
+.praca-btn, .period-btn, .news-chip, .driver-filter-pill, .btn-page, .header-back {
+    background: rgba(14, 21, 60, 0.84) !important;
+    border-color: rgba(255, 215, 64, 0.38) !important;
+}
+.praca-btn:hover, .period-btn:hover, .news-chip:hover,
+.driver-filter-pill:hover, .btn-page:hover:not(:disabled), .header-back:hover {
+    border-color: var(--ny-ouro) !important;
+    background: rgba(255, 215, 64, 0.18) !important;
+    color: var(--ny-ouro) !important;
+}
+.praca-btn.active, .period-btn.active, .news-chip.active,
+.driver-filter-pill.active, .btn-page.active, .elite-faq-chip.active {
+    background: linear-gradient(135deg, #FFD740 0%, #FFA800 100%) !important;
+    border-color: #FFF7D6 !important;
+    color: #0b102c !important;
+    box-shadow: 0 0 22px rgba(255, 215, 64, 0.58), 0 0 12px rgba(92, 225, 255, 0.3) !important;
+}
+
+.mapa-master-btn, .btn-sync, .btn-termos-entendido, .controls button {
+    background: linear-gradient(135deg, #FFD740 0%, #FFA800 100%) !important;
+    border: 1.5px solid #FFF7D6 !important;
+    color: #0b102c !important;
+    box-shadow: 0 6px 24px rgba(255, 215, 64, 0.45) !important;
+}
+.mapa-master-btn:hover, .mapa-master-dropdown.hover-lock .mapa-master-btn,
+.btn-sync:hover, .btn-termos-entendido:hover, .controls button:hover {
+    background: linear-gradient(135deg, #ffe26b 0%, #ffb726 100%) !important;
+    box-shadow: 0 8px 28px rgba(255, 215, 64, 0.6), 0 0 16px rgba(92, 225, 255, 0.35) !important;
+}
+.mapa-lv1-menu, .mapa-lv2-menu {
+    background: rgba(14, 21, 60, 0.96) !important;
+    border-color: rgba(255, 215, 64, 0.42) !important;
+}
+.mapa-link-btn:hover, .mapa-link-btn.active, .mapa-link-sub:hover, .mapa-link-sub.active {
+    background: rgba(255, 215, 64, 0.18) !important;
+    color: var(--ny-ouro) !important;
+}
+
+/* Selects & Inputs (metricas, garantido, reportes) */
+.metricas-filtros select, .controls select, .controls input[type="date"],
+.garantido-filters select, .filter-badge-select, .page-size-selector {
+    background-color: rgba(14, 21, 60, 0.88) !important;
+    border-color: rgba(255, 215, 64, 0.4) !important;
+    color: #ffffff !important;
+}
+.metricas-filtros select:hover, .metricas-filtros select:focus,
+.controls select:hover, .controls input[type="date"]:hover,
+.garantido-filters select:focus {
+    border-color: var(--ny-ouro) !important;
+    box-shadow: 0 0 0 3px rgba(255, 215, 64, 0.24) !important;
+}
+
+/* Tabelas & Elite Hub */
+.promo-table-container, .elite-compare-wrap {
+    border-color: rgba(255, 215, 64, 0.42) !important;
+    background: linear-gradient(155deg, rgba(16, 24, 68, 0.84) 0%, rgba(34, 18, 72, 0.78) 100%) !important;
+}
+.promo-table .table-title, .promo-table thead, .table-card thead, .elite-compare-table thead th {
+    background: linear-gradient(90deg, rgba(255, 215, 64, 0.22), rgba(92, 225, 255, 0.18)) !important;
+    border-bottom-color: rgba(255, 215, 64, 0.55) !important;
+}
+.promo-table tbody tr:hover td, .modern-table tr:hover td, .table-card tbody tr:hover {
+    background: rgba(255, 215, 64, 0.12) !important;
+}
+.elite-step-num {
+    background: linear-gradient(135deg, #FFD740, #5CE1FF) !important;
+    color: #0b102c !important;
+}
+
+/* Badges & Tags */
+.badge-modal, .issue-ref-badge, .termos-badge, .clock-container {
+    background: rgba(255, 215, 64, 0.18) !important;
+    border-color: rgba(255, 215, 64, 0.52) !important;
+    color: var(--ny-ouro) !important;
+}
+.news-card-column.is-today {
+    border-color: rgba(255, 215, 64, 0.78) !important;
+    box-shadow: 0 0 28px rgba(255, 215, 64, 0.28) !important;
+}
+.news-today-badge {
+    background: linear-gradient(90deg, #FFD740, #FFA800) !important;
+    color: #0b102c !important;
+}
+.btn-termos {
+    border-color: rgba(255, 215, 64, 0.48) !important;
+    color: var(--ny-ouro) !important;
+}
+.btn-termos:hover {
+    background: rgba(255, 215, 64, 0.18) !important;
+}
+.btn-view-resp {
+    background: rgba(255, 215, 64, 0.18) !important;
+    border-color: rgba(255, 215, 64, 0.52) !important;
+    color: var(--ny-ouro) !important;
+}
+.btn-view-resp:hover {
+    background: #FFD740 !important;
+    border-color: #FFF7D6 !important;
+    color: #0b102c !important;
+}
+
+/* Progresso de leitura, Voltar ao topo & Toast */
+#read-progress {
+    background: linear-gradient(90deg, #FFD740, #5CE1FF, #D96BFF) !important;
+    box-shadow: 0 0 16px rgba(255, 215, 64, 0.85) !important;
+}
+#back-to-top {
+    background: linear-gradient(135deg, #161f5c, #311766) !important;
+    border-color: rgba(255, 215, 64, 0.65) !important;
+    color: var(--ny-ouro) !important;
+}
+#back-to-top:hover {
+    background: #FFD740 !important;
+    color: #0b102c !important;
+    box-shadow: 0 0 24px rgba(255, 215, 64, 0.65) !important;
+}
+.toast {
+    background: rgba(16, 24, 68, 0.96) !important;
+    border-color: rgba(255, 215, 64, 0.5) !important;
+}
+.ripple-wave {
+    background: rgba(255, 215, 64, 0.55) !important;
+}
+.lazy-spin {
+    border-top-color: var(--ny-ouro) !important;
+}
+
+/* ============================================================================
+   FOGOS DE ARTIFÍCIO & CHAMPANHE (CANVAS) + BOTÃO FLUTUANTE 2027
+   ============================================================================ */
+#anonovo-fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9980;
+    opacity: 0.92;
+    transition: opacity 0.4s ease;
+}
+#anonovo-fx-canvas.fx-paused {
+    opacity: 0;
+}
+
+#anonovo-fx-toggle {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    z-index: 9985;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(16, 24, 68, 0.92), rgba(45, 20, 88, 0.92));
+    border: 1.5px solid rgba(255, 215, 64, 0.7);
+    color: #FFF7D6;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), 0 0 16px rgba(255, 215, 64, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+#anonovo-fx-toggle:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #FFD740, #FFA800);
+    border-color: #FFF7D6;
+    color: #0b102c;
+    box-shadow: 0 8px 24px rgba(255, 215, 64, 0.6);
+}
+
+/* Faixa comemorativa flutuante discreta que passa ocasionalmente */
+.ny-banner-fly {
+    position: fixed;
+    left: -280px;
+    top: 15vh;
+    pointer-events: none;
+    z-index: 9975;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, rgba(16, 24, 68, 0.92), rgba(45, 20, 88, 0.92));
+    border: 1.5px solid rgba(255, 215, 64, 0.75);
+    color: #FFF7D6;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(255, 215, 64, 0.45);
+    opacity: 0;
+    animation: nyFlyBanner 12s linear forwards;
+}
+
+@keyframes nyFlyBanner {
+    0%   { transform: translateX(0) translateY(0); opacity: 0; }
+    6%   { opacity: 0.96; }
+    50%  { transform: translateX(calc(50vw + 140px)) translateY(-10px); opacity: 0.96; }
+    92%  { opacity: 0.96; }
+    100% { transform: translateX(calc(100vw + 560px)) translateY(0); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+    .anonovo-lights-bar {
+        top: 62px;
+    }
+    #anonovo-fx-toggle {
+        bottom: 14px;
+        left: 14px;
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}
