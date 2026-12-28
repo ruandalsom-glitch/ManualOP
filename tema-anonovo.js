@@ -10,7 +10,7 @@
         // 0. Atualiza favicon para o ícone de Ano Novo 2027
         var existingIcons = document.querySelectorAll('link[rel*="icon"]');
         existingIcons.forEach(function (link) {
-            link.href = 'favicon-anonovo.svg?v=1';
+            link.href = 'favicon-anonovo.svg?v=2';
             if (link.rel.toLowerCase() !== 'apple-touch-icon') {
                 link.type = 'image/svg+xml';
             }
@@ -19,7 +19,7 @@
             var fav = document.createElement('link');
             fav.rel = 'icon';
             fav.type = 'image/svg+xml';
-            fav.href = 'favicon-anonovo.svg?v=1';
+            fav.href = 'favicon-anonovo.svg?v=2';
             document.head.appendChild(fav);
         }
 
@@ -44,33 +44,7 @@
             metTitle.innerHTML = metTitle.innerHTML.replace('🏆', '🎆');
         }
 
-        // 1. Injeta a barra de luzinhas estelares abaixo do header
-        var headerEl = document.querySelector('header');
-        if (headerEl) {
-            var lightsBar = document.createElement('div');
-            lightsBar.className = 'anonovo-lights-bar';
-            lightsBar.setAttribute('aria-hidden', 'true');
-
-            var cores = ['gold', 'cyan', 'violet', 'champagne'];
-            var qtd = window.innerWidth < 768 ? 16 : 32;
-            var frag = document.createDocumentFragment();
-            for (var i = 0; i < qtd; i++) {
-                var sp = document.createElement('span');
-                sp.className = 'ny-spark ' + cores[i % cores.length];
-                frag.appendChild(sp);
-            }
-            lightsBar.appendChild(frag);
-            document.body.appendChild(lightsBar);
-
-            function syncLightsTop() {
-                var rect = headerEl.getBoundingClientRect();
-                var h = headerEl.offsetHeight || 68;
-                lightsBar.style.top = (rect.top >= 0 ? Math.min(rect.bottom, h) : h) + 'px';
-            }
-            syncLightsTop();
-            window.addEventListener('resize', syncLightsTop, { passive: true });
-            window.addEventListener('scroll', syncLightsTop, { passive: true });
-        }
+        // 1. (Sem barra de bolinhas abaixo do header — mantendo o azul padrão limpo)
 
         // 2. Estado salvo pelo usuário
         var fxPaused = false;
@@ -103,10 +77,10 @@
         resizeCanvas();
         window.addEventListener('resize', resizeCanvas, { passive: true });
 
-        // Partículas cintilantes subindo (borbulhas de champanhe)
+        // Partículas cintilantes subindo (brilhos sutis no azul padrão)
         var sparkles = [];
-        var sparkCount = width < 768 ? 28 : 54;
-        var sparkPalette = ['#FFD740', '#FFF5B8', '#5CE1FF', '#E082FF'];
+        var sparkCount = width < 768 ? 24 : 44;
+        var sparkPalette = ['#2CEABC', '#CBE6FF', '#FFD740', '#FFFFFF'];
 
         for (var j = 0; j < sparkCount; j++) {
             sparkles.push({
@@ -123,7 +97,7 @@
 
         // Fogos de artifício discretos no topo/laterais
         var bursts = [];
-        var fireworkColors = ['#FFD740', '#5CE1FF', '#FF6BD6', '#FFF5B8', '#38BDF8'];
+        var fireworkColors = ['#2CEABC', '#FFD740', '#5CE1FF', '#FFFFFF', '#2C67EA'];
 
         function spawnFirework() {
             if (fxPaused || document.hidden) return;
